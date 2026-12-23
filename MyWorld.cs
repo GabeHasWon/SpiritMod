@@ -79,7 +79,14 @@ public class MyWorld : ModSystem
 	public static float asteroidLight = 0;
 	public static float spiritLight = 0;
 
+	/// <summary>
+	/// In-game "Mystic Moon" flag.
+	/// </summary>
 	public static bool blueMoon = false;
+
+	/// <summary>
+	/// In-game "Jelly Deluge" flag.
+	/// </summary>
 	public static bool jellySky = false;
 	public static bool rareStarfallEvent = false;
 
@@ -1519,5 +1526,8 @@ public class MyWorld : ModSystem
 		}
 		else
 			jellySky = false;
+
+		if (Main.dedServ)
+			NetMessage.SendData(MessageID.WorldData);
 	}
 }

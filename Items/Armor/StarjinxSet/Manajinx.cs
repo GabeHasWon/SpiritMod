@@ -12,8 +12,6 @@ namespace SpiritMod.Items.Armor.StarjinxSet
 	{
 		public override bool IsLoadingEnabled(Mod mod) => false;
 
-		// public override void SetStaticDefaults() => DisplayName.SetDefault("Manajinx Pylon");
-
 		public override void SetDefaults()
 		{
 			Projectile.width = 40;
@@ -26,7 +24,7 @@ namespace SpiritMod.Items.Armor.StarjinxSet
 			Projectile.scale = 0.5f;
 		}
 
-		public override bool? CanDamage()/* tModPorter Suggestion: Return null instead of false */ => false;
+		public override bool? CanDamage() => false;
 
 		public override void AI()
 		{
@@ -43,7 +41,7 @@ namespace SpiritMod.Items.Armor.StarjinxSet
 				Projectile.Kill();
 				owner.statMana = owner.statManaMax;
 				owner.ManaEffect(owner.statMana);
-				owner.AddBuff(Mod.Find<ModBuff>("ManajinxBuff").Type, 360);
+				owner.AddBuff(ModContent.BuffType<ManajinxBuff>(), 360);
 				SoundEngine.PlaySound(SoundID.Item29, owner.Center);
 			}
 			if(Projectile.timeLeft > 40)

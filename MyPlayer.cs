@@ -212,7 +212,6 @@ public class MyPlayer : ModPlayer
 
 	public float WingTimeMaxMultiplier = 1f;
 	public bool StarjinxSet = false;
-	public int starjinxtimer = 0;
 
 	public bool usingHelios = false;
 	public bool oldHelios = false;
@@ -1837,19 +1836,6 @@ public class MyPlayer : ModPlayer
 
 	public override void PostUpdate()
 	{
-		if (starjinxtimer > 0)
-			starjinxtimer--;
-
-		//kinda scuffed way of implementing stars on shoot but overriding the actual shoot hook does not work with vanilla weapons that fire projectiles in unique ways(ie most magic weapons), also has benefit of working with channel weapons
-		if (Player.HeldItem.IsMagic() && Player.HasBuff(Mod.Find<ModBuff>("ManajinxBuff").Type) && starjinxtimer <= 0 && Player.HeldItem.damage > 0 && Player.itemTime > 0)
-		{
-			SoundEngine.PlaySound(SoundID.Item9, Player.Center);
-			starjinxtimer = Player.HeldItem.useTime + 10; //nerf the effect on fast firing weapons since they're typically busted and also benefit more from ichor
-			Vector2 toMouse = Vector2.Normalize(Main.MouseWorld - Player.Center) * 8f;
-			toMouse = toMouse.RotatedByRandom(MathHelper.Pi / 8);
-			Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, toMouse, ModContent.ProjectileType<ManajinxStar>(), Player.HeldItem.damage / 3, Player.HeldItem.knockBack, Player.whoAmI, 0, Main.rand.Next(10));
-		}
-
 		if (seaSnailVenom && Player.miscCounter % 5 == 0 && Player.velocity.X != 0f && Player.velocity.Y == 0f && !Player.mount.Active)
 			Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center.X - 10 * Player.direction, Player.Center.Y + 5, 0f, 20f, ModContent.ProjectileType<Sea_Snail_Poison_Projectile>(), 5, 0f, Player.whoAmI, 0f, 0f);
 

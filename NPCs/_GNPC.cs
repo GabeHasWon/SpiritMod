@@ -1,29 +1,30 @@
 using Microsoft.Xna.Framework;
 using SpiritMod.Buffs;
-using SpiritMod.Items.Halloween;
-using SpiritMod.NPCs.Critters.Algae;
-using SpiritMod.NPCs.Town;
-using SpiritMod.Projectiles.Arrow;
-using System;
-using System.Collections.Generic;
-using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-using SpiritMod.Projectiles.Summon.SacrificialDagger;
-using Terraria.Audio;
 using SpiritMod.Buffs.DoT;
-using SpiritMod.World;
+using SpiritMod.Buffs.Pet;
+using SpiritMod.Items.Halloween;
 using SpiritMod.NPCs.BlueMoon.Bloomshroom;
 using SpiritMod.NPCs.BlueMoon.Glitterfly;
 using SpiritMod.NPCs.BlueMoon.GlowToad;
 using SpiritMod.NPCs.BlueMoon.Lumantis;
-using SpiritMod.NPCs.BlueMoon.MadHatter;
 using SpiritMod.NPCs.BlueMoon.LunarSlime;
-using SpiritMod.Buffs.Pet;
-using SpiritMod.Utilities;
-using Terraria.DataStructures;
+using SpiritMod.NPCs.BlueMoon.MadHatter;
+using SpiritMod.NPCs.Critters.Algae;
+using SpiritMod.NPCs.Tides.Tide;
+using SpiritMod.NPCs.Town;
+using SpiritMod.Projectiles.Arrow;
+using SpiritMod.Projectiles.Summon.SacrificialDagger;
 using SpiritMod.Systems.LuminousOcean;
+using SpiritMod.Utilities;
+using SpiritMod.World;
+using System;
+using System.Collections.Generic;
+using Terraria;
+using Terraria.Audio;
+using Terraria.DataStructures;
+using Terraria.ID;
 using Terraria.Localization;
+using Terraria.ModLoader;
 
 namespace SpiritMod.NPCs
 {
@@ -446,19 +447,22 @@ namespace SpiritMod.NPCs
 
 			if (MyWorld.calmNight)
 			{
-				if (spawnInfo.Invasion || spawnInfo.Sky || MyWorld.blueMoon) 
-					return; //if invasion or in sky
+				bool fail = false;
 
-				if (Main.eclipse || Main.bloodMoon) 
-					return; //if eclipse or blood moon
+				if (spawnInfo.Invasion || spawnInfo.Sky || MyWorld.blueMoon)
+					fail = true; // If invasion or in sky
 
-				if (!player.ZoneOverworldHeight) 
-					return; //if not in overworld
+				if (Main.eclipse || Main.bloodMoon)
+					fail = true; // If eclipse or blood moon
 
-				if (player.ZoneMeteor || player.ZoneRockLayerHeight || player.ZoneDungeon || player.ZoneBeach || player.ZoneCorrupt || player.ZoneCrimson || player.ZoneJungle || player.ZoneHallow || spawnInfo.Player.ZoneBriar() || spawnInfo.Player.ZoneSpirit()) 
-					return; //if in wrong biome
+				if (!player.ZoneOverworldHeight)
+					fail = true; // If not in overworld
 
-				pool.Clear();
+				if (player.ZoneMeteor || player.ZoneRockLayerHeight || player.ZoneDungeon || player.ZoneBeach || player.ZoneCorrupt || player.ZoneCrimson || player.ZoneJungle || player.ZoneHallow || spawnInfo.Player.ZoneBriar() || spawnInfo.Player.ZoneSpirit())
+					fail = true; // If in wrong biome
+
+				if (!fail)
+					pool.Clear();
 			}
 
 			if (player.ZoneAsteroid())
@@ -483,9 +487,9 @@ namespace SpiritMod.NPCs
 					pool.Add(ModContent.NPCType<MoonjellyEvent.DistressJelly>(), .055f);
 			}
 
-			if (MyWorld.jellySky && (player.ZoneOverworldHeight || player.ZoneSkyHeight))
+			if (MyWorld.jellySky && (player.ZoneOverworldHeight || player.ZoneSkyHeight) && !Main.pumpkinMoon && !Main.snowMoon)
 			{
-				float multiplier = Main.pumpkinMoon || Main.bloodMoon || Main.snowMoon ? 0.05f : 1f;
+				float multiplier = Main.bloodMoon ? 0.25f : 1f;
 
 				pool.Add(ModContent.NPCType<MoonjellyEvent.TinyLunazoa>(), 9.35f * multiplier);
 				pool.Add(ModContent.NPCType<MoonjellyEvent.ExplodingMoonjelly>(), 8.35f * multiplier);
@@ -498,7 +502,7 @@ namespace SpiritMod.NPCs
 					pool.Add(ModContent.NPCType<MoonjellyEvent.DreamlightJelly>(), .85f * multiplier);
 			}
 
-			if (MyWorld.blueMoon && (player.ZoneOverworldHeight || player.ZoneSkyHeight))
+			if (MyWorld.blueMoon && (player.ZoneOverworldHeight || player.ZoneSkyHeight) && !Main.pumpkinMoon && !Main.snowMoon)
 			{
 				pool.Remove(0);
 				pool.Add(ModContent.NPCType<MadHatter>(), 1f);
@@ -517,7 +521,7 @@ namespace SpiritMod.NPCs
 					pool.Add(ModContent.NPCType<Lumantis>(), .6f);
 			}
 
-			if (player.active && player.ZoneLuminous())
+			if (player.active && player.ZoneLuminous() && !Main.bloodMoon && !Main.snowMoon && !Main.pumpkinMoon && !TideWorld.TheTide)
 			{
 				pool.Clear();
 
