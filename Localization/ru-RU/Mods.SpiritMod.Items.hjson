@@ -8460,27 +8460,27 @@ CinderstoneItem: {
 }
 
 CorruptMassItem: {
-	DisplayName: Искажённый массивный камень
+	DisplayName: Камень из искажённой массы
 	Tooltip: ""
 }
 
 CorruptOvergrowthItem: {
-	DisplayName: Искажённый проросший камень
+	DisplayName: Искажённый камень с наростами
 	Tooltip: ""
 }
 
 CorruptPustuleItem: {
-	DisplayName: Искажённый гнойный камень
+	DisplayName: Искажённый камень с гнойниками
 	Tooltip: ""
 }
 
 CorruptTendrilItem: {
-	DisplayName: Искажённый отростковый камень
+	DisplayName: Искажённый камень с отростками
 	Tooltip: ""
 }
 
 CrackedDirtItem: {
-	DisplayName: Распадающаяся земля
+	DisplayName: Потрескавшаяся земля
 	Tooltip: ""
 }
 
@@ -8490,22 +8490,22 @@ CragstoneItem: {
 }
 
 CrimsonBlisterItem: {
-	DisplayName: Багряный волдырчатый камень
+	DisplayName: Багряный камень с волдырями
 	Tooltip: ""
 }
 
 CrimsonPustuleItem: {
-	DisplayName: Багряный корковый камень
+	DisplayName: Багряный камень с коркой
 	Tooltip: ""
 }
 
 CrimsonScabItem: {
-	DisplayName: Багряный струпный камень
+	DisplayName: Багряный камень со струпьями
 	Tooltip: ""
 }
 
 CrumblingDirtItem: {
-	DisplayName: Треснувшая земля
+	DisplayName: Осыпающаяся земля
 	Tooltip: ""
 }
 
@@ -8525,7 +8525,7 @@ ForestFoliageItem: {
 }
 
 FracturedStoneItem: {
-	DisplayName: Испещрённый камень
+	DisplayName: Пятнистый камень
 	Tooltip: ""
 }
 
@@ -8560,7 +8560,7 @@ HiveBlockAltItem: {
 }
 
 IvyStoneItem: {
-	DisplayName: Плющевой камень
+	DisplayName: Камень с плющом
 	Tooltip: ""
 }
 
@@ -8580,7 +8580,7 @@ LayeredDirtItem: {
 }
 
 LeafyDirtItem: {
-	DisplayName: Лиственная земля
+	DisplayName: Земля с листвой
 	Tooltip: ""
 }
 
@@ -8590,7 +8590,7 @@ MagmastoneItem: {
 }
 
 MottledStoneItem: {
-	DisplayName: Потрескавшийся камень
+	DisplayName: Расколотый камень
 	Tooltip: ""
 }
 
@@ -8620,7 +8620,7 @@ RoughDirtItem: {
 }
 
 RuinstoneItem: {
-	DisplayName: Лишайниковый камень
+	DisplayName: Камень с лишайником
 	Tooltip: ""
 }
 
@@ -8635,7 +8635,7 @@ SmolderingRockItem: {
 }
 
 StalactiteStoneItem: {
-	DisplayName: Сталактитовый камень
+	DisplayName: Камень со сталактитами
 	Tooltip: ""
 }
 
